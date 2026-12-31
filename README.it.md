@@ -59,7 +59,7 @@ rientra nella sessione.
 
 L'eseguibile è solo per Windows (x64). Per Linux e macOS usa il JAR, come descritto sopra.
 
-Con GraalVM 21 e Visual Studio 2022 (sviluppo desktop C++) lancia `crea-exe.cmd`. Lo script compila, registra con l'agente
+Con GraalVM 21 e Visual Studio 2022 (sviluppo desktop C++) lancia `build-exe.cmd`. Lo script compila, registra con l'agente
 GraalVM ciò che serve, crea l'eseguibile e lo verifica: MiniPcbEditor si apre e si chiude da solo due volte, non toccarlo.
 
 Il risultato è `target/MiniPcbEditor-windows.zip`. Sul computer di destinazione non serve Java, ma va copiata **tutta la

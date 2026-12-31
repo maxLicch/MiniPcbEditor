@@ -72,7 +72,7 @@ final class NativeProfile {
     private NativeProfile() {}
 
     /**
-     * Scrive messaggi ed errori nel file indicato da crea-exe.cmd: l'eseguibile Windows non ha console e andrebbero persi.
+     * Scrive messaggi ed errori nel file indicato da build-exe.cmd: l'eseguibile Windows non ha console e andrebbero persi.
      * Usa una variabile d'ambiente perché serve prima di main, quando gli argomenti non sono ancora disponibili.
      */
     static void openLog() {

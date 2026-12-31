@@ -1085,7 +1085,7 @@ public class MiniPcbEditor extends JFrame implements EditorUiCallbacks {
 
     // ===== Main =====
     public static void main(String[] args) {
-        // Giro automatico usato da crea-exe.cmd
+        // Giro automatico usato da build-exe.cmd
         if (args.length > 0 && args[0].equals("--profile")) {
             NativeProfile.run();
             return;
