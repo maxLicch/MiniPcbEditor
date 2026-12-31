@@ -1,10 +1,25 @@
 # MiniPcbEditor
 
-Editor per disegnare piccoli circuiti stampati e realizzarli con una fresa CNC (GRBL 1.1). Versione beta.
+**English** | [Italiano](README.it.md)
 
-## ⚠️ Safety / Sicurezza
+Draw small printed circuit boards and make them on a GRBL 1.1 CNC milling machine, from drawing to toolpaths, in one desktop program. Version 0.4 beta.
 
-**English** — This is beta software and it moves a real machine. Use it at your own risk.
+![Editor with a sample board](docs/images/editor.png)
+
+## Download
+
+**You do not need to compile anything, and you do not need Java.** On Windows (x64):
+
+1. Open the [Releases](https://github.com/maxLicch/MiniPcbEditor/releases) page and download `MiniPcbEditor-0.4-beta-windows-x64.zip`.
+2. Extract the **whole folder**: the program uses the DLLs and the `lib` folder next to it.
+3. Run `MiniPcbEditor.exe`.
+
+The executable is for Windows only and is not digitally signed, so Windows may show a warning the first time.
+On Linux and macOS, [build the JAR](#build-from-source).
+
+## ⚠️ Safety
+
+This is beta software and it moves a real machine. Use it at your own risk.
 
 - **Never leave the machine unattended**: a person must watch every job from start to finish.
 - The Stop, Pause and RESET buttons of the program **do not replace the physical emergency stop**. Keep it within reach.
@@ -15,68 +30,53 @@ Editor per disegnare piccoli circuiti stampati e realizzarli con una fresa CNC (
 - Use the network connection only on a trusted local network: traffic is not encrypted.
 - An AI assistant can move the machine only if you turn that option on in the CNC panel. Stay at the machine while it is on.
 
-**Italiano** — Questo è un software in versione beta e muove una macchina reale. Lo usi a tuo rischio.
+## Features
 
-- **Non lasciare mai la macchina incustodita**: una persona deve sorvegliare ogni lavorazione dall'inizio alla fine.
-- I pulsanti Stop, Pausa e RESET del programma **non sostituiscono il pulsante fisico di emergenza**. Tienilo a portata di mano.
-- **Azzera di nuovo Z dopo ogni cambio punta**: con uno zero sbagliato la quota "sicura" può trovarsi dentro il materiale.
-- Controlla prima l'anteprima e prova il job con `SIMULATOR` o sopra il materiale.
-- Usa occhiali protettivi, tieni mani, capelli e vestiti lontani dal mandrino e aspira la polvere: quella di FR4 contiene fibra di vetro.
-- Testato principalmente con una fresa. Non è pensato per macchine laser.
-- Usa il collegamento di rete solo in una rete locale fidata: il traffico non è cifrato.
-- Un assistente AI può muovere la macchina solo se attivi l'opzione nel pannello CNC. Resta alla macchina finché è attiva.
+- **Drawing**: round and rectangular pads, tracks, holes, texts and board area, with grid, snap and distance measurement.
+- **Mirror and negative** of the drawing.
+- **Export**: Gerber, drill, outline and SVG.
+- **CNC**: engraving, drilling and cutting toolpaths with preview, jog, work zero and G-code export. Details in [CNC.md](CNC.md) (Italian).
+- **AI control through MCP**: an assistant such as Claude Code can read and edit the drawing. Details in [MCP.md](MCP.md) (Italian).
+- **Languages**: English, Italian and Spanish, from the **Language** menu.
 
-## Cosa fa
+![CNC panel with the toolpath preview](docs/images/cnc-panel.png)
 
-- **Disegno**: piazzole tonde e rettangolari, tracce, fori, testi e area della scheda, con griglia, snap e misura delle distanze.
-- **Specchio e negativo** del disegno.
-- **Esportazione**: Gerber, foratura, contorno e SVG.
-- **CNC**: dal disegno ai percorsi di incisione, foratura e taglio, con anteprima, jog e avvio. Vedi [CNC.md](CNC.md).
-- **MCP**: un assistente AI può leggere e modificare il disegno. Vedi [MCP.md](MCP.md).
+## Getting started
 
-## Compilare e avviare
+1. Pick a tool from the toolbar (pad, track, hole, PCB area, text) and draw. Sizes are in millimetres.
+2. With **Select**, click an object and edit its values in the Properties panel.
+3. Save the project and export the files from the **File** menu.
+4. To mill the board, open the **CNC panel**. Choose `SIMULATOR` to try everything without a machine.
 
-Servono Java 21, Maven e un ambiente grafico.
+The CNC connects with a USB cable, or over the network through [CNCBridge](https://github.com/maxLicch/CNCBridge), the companion program that runs on the computer next to the machine.
+
+## Technology
+
+| | |
+|---|---|
+| Language | Java 21 |
+| User interface | Swing with [FlatLaf](https://www.formdev.com/flatlaf/) |
+| Serial port | [jSerialComm](https://fazecast.github.io/jSerialComm/) |
+| Machine protocol | GRBL 1.1 |
+| AI integration | built-in MCP server (HTTP, local computer only), no extra libraries |
+| Build | Maven |
+| Windows executable | GraalVM Native Image |
+
+## Build from source
+
+You need Java 21 and Maven.
 
 ```bash
 mvn package
 java -jar target/MiniPcbEditor.jar
 ```
 
-In IntelliJ: apri la cartella e avvia `it.maxdev.pcbminieditor.MiniPcbEditor`.
+In IntelliJ IDEA, open the folder and run `it.maxdev.pcbminieditor.MiniPcbEditor`.
 
-Su Linux, per usare la CNC via USB, l'utente deve poter usare la porta seriale: `sudo usermod -aG dialout $USER`, poi
-rientra nella sessione.
+On Linux, your user needs access to the serial port: `sudo usermod -aG dialout $USER`, then log in again.
 
-## Eseguibile per Windows
+**Windows executable**: with GraalVM 21 and Visual Studio 2022 (Desktop development with C++), run `crea-exe.cmd`. The program opens and closes by itself twice: do not touch it. The result is `target/MiniPcbEditor-windows.zip`.
 
-L'eseguibile è solo per Windows (x64). Per Linux e macOS usa il JAR, come descritto sopra.
+## License
 
-Con GraalVM 21 e Visual Studio 2022 (sviluppo desktop C++) lancia `crea-exe.cmd`. Lo script compila, registra con l'agente
-GraalVM ciò che serve, crea l'eseguibile e lo verifica: MiniPcbEditor si apre e si chiude da solo due volte, non toccarlo.
-
-Il risultato è `target/MiniPcbEditor-windows.zip`. Sul computer di destinazione non serve Java, ma va copiata **tutta la
-cartella**: `MiniPcbEditor.exe` usa le DLL e la cartella `lib` che ha accanto.
-
-## Primi passi
-
-1. Scegli uno strumento dalla barra (Piazzola, Traccia, Foro, Area PCB, Testo) e disegna. Le misure sono in millimetri.
-2. Con **Seleziona** scegli un oggetto e cambiane i valori nel pannello Proprietà.
-3. Salva con `File → Salva XML`, esporta con `File → Esporta Gerber/Drill/Outline`.
-4. Per fresare apri `Azioni → CNC → Pannello CNC...`. `SIMULATOR` permette di provare tutto senza macchina.
-
-La CNC si collega con un cavo USB, oppure in rete tramite **CNCBridge**, il programma che gira sul computer accanto alla macchina.
-
-## Lingua
-
-Inglese (predefinito), italiano o spagnolo, dal menu **Language**. La scelta vale dal prossimo avvio.
-
-## Versione e build
-
-La versione sta solo in `pom.xml` (`<version>`) e il programma la legge da lì.
-
-Il numero di build sta in `src/main/resources/it/maxdev/pcbminieditor/build.properties`. Quel file non è nel repository: in un clone la schermata iniziale mostra solo la versione. Dove il file esiste, Maven lo aumenta di 1 a ogni compilazione.
-
-## Licenza
-
-Copyright 2027 Massimiliano Licchiello. Apache License 2.0: vedi [LICENSE](LICENSE) e [NOTICE](NOTICE).
+Copyright 2027 Massimiliano Licchiello. Apache License 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
