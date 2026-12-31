@@ -52,8 +52,6 @@ mvn package
 java -jar target/MiniPcbEditor.jar
 ```
 
-In IntelliJ: apri la cartella e avvia `it.maxdev.pcbminieditor.MiniPcbEditor`.
-
 Su Linux, per usare la CNC via USB, l'utente deve poter usare la porta seriale: `sudo usermod -aG dialout $USER`, poi
 rientra nella sessione.
 

@@ -2,7 +2,7 @@
 target/
 dependency-reduced-pom.xml
 
-# IntelliJ e strumenti locali
+# Strumenti locali
 .idea/
 *.iml
 .claude/

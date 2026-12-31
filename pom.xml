@@ -64,8 +64,8 @@
         </resources>
         <plugins>
 
-            <!-- Copia in target versione e pom.xml: serve a IntelliJ, che compila senza Maven dopo aver eseguito
-                 la sola fase initialize (impostazione in .idea/misc.xml). Il numero di build e' nel profilo build-number -->
+            <!-- Copia in target versione e pom.xml: serve agli ambienti di sviluppo che compilano da soli
+                 dopo aver eseguito la sola fase initialize. Il numero di build e' nel profilo build-number -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-antrun-plugin</artifactId>
