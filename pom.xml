@@ -64,28 +64,21 @@
         </resources>
         <plugins>
 
-            <!-- Numero di build: +1 a ogni compilazione. La copia in target serve a IntelliJ, che compila senza Maven
-                 dopo aver eseguito la sola fase initialize (impostazione in .idea/misc.xml) -->
+            <!-- Copia in target versione e pom.xml: serve a IntelliJ, che compila senza Maven dopo aver eseguito
+                 la sola fase initialize (impostazione in .idea/misc.xml). Il numero di build e' nel profilo build-number -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-antrun-plugin</artifactId>
                 <version>3.1.0</version>
                 <executions>
                     <execution>
-                        <id>build-number</id>
+                        <id>app-info</id>
                         <phase>initialize</phase>
                         <goals>
                             <goal>run</goal>
                         </goals>
                         <configuration>
-                            <target xmlns:if="ant:if">
-                                <!-- build.properties (contatore locale, non nel repository) esiste solo dove si compila: se manca, niente numero -->
-                                <available file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties" property="build.counter"/>
-                                <propertyfile if:set="build.counter" file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties">
-                                    <entry key="app.build" type="int" operation="+" value="1"/>
-                                </propertyfile>
-                                <copy if:set="build.counter" file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties"
-                                      todir="${project.build.outputDirectory}/it/maxdev/pcbminieditor" overwrite="true"/>
+                            <target>
                                 <copy file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/version.properties"
                                       todir="${project.build.outputDirectory}/it/maxdev/pcbminieditor" overwrite="true"/>
                                 <copy file="${project.basedir}/pom.xml"
@@ -119,5 +112,43 @@
 
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Numero di build: +1 a ogni compilazione, solo dove esiste build.properties (contatore locale, non nel repository) -->
+        <profile>
+            <id>build-number</id>
+            <activation>
+                <file>
+                    <exists>${basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties</exists>
+                </file>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>build-number</id>
+                                <phase>initialize</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    <target>
+                                        <propertyfile file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties">
+                                            <entry key="app.build" type="int" operation="+" value="1"/>
+                                        </propertyfile>
+                                        <copy file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties"
+                                              todir="${project.build.outputDirectory}/it/maxdev/pcbminieditor" overwrite="true"/>
+                                    </target>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>
