@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>it.maxdev.pcbminieditor</groupId>
+    <artifactId>MiniPcbEditor</artifactId>
+    <version>0.4-beta</version>
+    <packaging>jar</packaging>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.6.1</version>
+            <type>jar</type>
+        </dependency>
+        <!-- Porta seriale per il controllo CNC (GRBL 1.1f) -->
+        <dependency>
+            <groupId>com.fazecast</groupId>
+            <artifactId>jSerialComm</artifactId>
+            <version>2.11.4</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>MiniPcbEditor</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- Il programma legge la propria versione da questo pom.xml, incluso tra le risorse: è l'unico posto in cui sta -->
+            <resource>
+                <directory>${project.basedir}</directory>
+                <targetPath>it/maxdev/pcbminieditor</targetPath>
+                <includes>
+                    <include>pom.xml</include>
+                </includes>
+            </resource>
+            <!-- Licenza e NOTICE dentro il jar, come chiede la Apache License 2.0 -->
+            <resource>
+                <directory>${project.basedir}</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>LICENSE</include>
+                    <include>NOTICE</include>
+                </includes>
+            </resource>
+        </resources>
+        <plugins>
+
+            <!-- Numero di build: +1 a ogni compilazione. La copia in target serve a IntelliJ, che compila senza Maven
+                 dopo aver eseguito la sola fase initialize (impostazione in .idea/misc.xml) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>build-number</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target xmlns:if="ant:if">
+                                <!-- build.properties (contatore locale, non nel repository) esiste solo dove si compila: se manca, niente numero -->
+                                <available file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties" property="build.counter"/>
+                                <propertyfile if:set="build.counter" file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties">
+                                    <entry key="app.build" type="int" operation="+" value="1"/>
+                                </propertyfile>
+                                <copy if:set="build.counter" file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/build.properties"
+                                      todir="${project.build.outputDirectory}/it/maxdev/pcbminieditor" overwrite="true"/>
+                                <copy file="${project.basedir}/src/main/resources/it/maxdev/pcbminieditor/version.properties"
+                                      todir="${project.build.outputDirectory}/it/maxdev/pcbminieditor" overwrite="true"/>
+                                <copy file="${project.basedir}/pom.xml"
+                                      todir="${project.build.outputDirectory}/it/maxdev/pcbminieditor" overwrite="true"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>it.maxdev.pcbminieditor.MiniPcbEditor</mainClass>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

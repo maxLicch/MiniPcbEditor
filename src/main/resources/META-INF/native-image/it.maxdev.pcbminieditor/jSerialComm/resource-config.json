@@ -1,0 +1,7 @@
+{
+  "resources": {
+    "includes": [
+      { "pattern": "\\QWindows/x86_64/jSerialComm.dll\\E" }
+    ]
+  }
+}

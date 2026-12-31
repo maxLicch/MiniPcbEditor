@@ -1,0 +1,19 @@
+# Build e file generati
+target/
+dependency-reduced-pom.xml
+
+# IntelliJ e strumenti locali
+.idea/
+*.iml
+.claude/
+.vscode/
+.DS_Store
+
+# Contatore di build locale: non va nel repository
+src/main/resources/it/maxdev/pcbminieditor/build.properties
+
+# Backup sul computer di sviluppo
+_backup_*/
+
+# Log
+*.log

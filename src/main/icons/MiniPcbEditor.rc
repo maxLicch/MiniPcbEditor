@@ -1,0 +1,5 @@
+// Risorsa Windows con l'icona dell'eseguibile (quella che mostra Esplora risorse sul .exe).
+// Compilazione:  rc /fo MiniPcbEditor.res MiniPcbEditor.rc
+1 ICON "MiniPcbEditor.ico"
+// Manifest (tipo 24): schermi ad alta risoluzione e versione di Windows, come java.exe.
+1 24 "MiniPcbEditor.manifest"

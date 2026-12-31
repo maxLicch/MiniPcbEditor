@@ -1,0 +1,19 @@
+MiniPcbEditor
+Copyright 2027 Massimiliano Licchiello
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party components, each under its own license:
+
+- FlatLaf (https://www.formdev.com/flatlaf/), Apache License 2.0
+- jSerialComm (https://fazecast.github.io/jSerialComm/), dual licensed
+  LGPL 3.0 / Apache License 2.0; used here under the Apache License 2.0
+- Glyph outlines derived from the DejaVu fonts
+  (https://dejavu-fonts.github.io/), Bitstream Vera and Arev licenses: see
+  LICENSE-fonts.txt, next to the Windows executable and in
+  src/main/resources/it/maxdev/pcbminieditor/fonts/
+- Windows executables only: runtime components of Oracle GraalVM for JDK 21
+  (https://www.graalvm.org/), GraalVM Free Terms and Conditions
+  (https://www.oracle.com/downloads/licenses/graal-free-license.html).
+  They may be redistributed only free of charge. Their licenses and those of
+  the libraries they contain are in the "legal" folder next to the executable

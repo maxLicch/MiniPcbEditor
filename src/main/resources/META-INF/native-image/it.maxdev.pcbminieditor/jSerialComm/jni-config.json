@@ -1,0 +1,22 @@
+[
+  {
+    "name": "com.fazecast.jSerialComm.SerialPort",
+    "allDeclaredConstructors": true,
+    "allDeclaredFields": true,
+    "allDeclaredMethods": true
+  },
+  { "name": "[Lcom.fazecast.jSerialComm.SerialPort;" },
+  {
+    "name": "sun.awt.windows.WClipboard",
+    "methods": [
+      { "name": "lostSelectionOwnershipImpl", "parameterTypes": [] },
+      { "name": "handleContentsChanged", "parameterTypes": [] }
+    ]
+  },
+  { "name": "java.lang.IllegalStateException", "allDeclaredConstructors": true },
+  { "name": "java.lang.IllegalArgumentException", "allDeclaredConstructors": true },
+  { "name": "java.lang.NullPointerException", "allDeclaredConstructors": true },
+  { "name": "java.lang.InternalError", "allDeclaredConstructors": true },
+  { "name": "java.lang.OutOfMemoryError", "allDeclaredConstructors": true },
+  { "name": "java.io.IOException", "allDeclaredConstructors": true }
+]

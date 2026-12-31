@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "it/maxdev/pcbminieditor/icons/*.png" },
+    { "glob": "it/maxdev/pcbminieditor/i18n/*.properties" },
+    { "glob": "it/maxdev/pcbminieditor/fonts/*.txt" }
+  ]
+}

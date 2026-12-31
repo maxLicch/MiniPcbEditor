@@ -1,0 +1,17 @@
+{
+  "resources": {
+    "includes": [
+      { "pattern": "\\Qit/maxdev/pcbminieditor/icons/\\E.*\\.png" },
+      { "pattern": "\\Qit/maxdev/pcbminieditor/i18n/\\E.*\\.properties" },
+      { "pattern": "\\Qit/maxdev/pcbminieditor/fonts/\\E.*\\.txt" },
+      { "pattern": "\\Qit/maxdev/pcbminieditor/splash/\\E.*" },
+      { "pattern": "\\Qit/maxdev/pcbminieditor/version.properties\\E" },
+      { "pattern": "\\Qit/maxdev/pcbminieditor/build.properties\\E" },
+      { "pattern": "\\Qit/maxdev/pcbminieditor/pom.xml\\E" },
+      { "pattern": "com/formdev/flatlaf/natives/flatlaf-windows-x86_64.*" }
+    ]
+  },
+  "bundles": [
+    { "name": "it.maxdev.pcbminieditor.i18n.messages", "locales": ["", "it", "es"] }
+  ]
+}
